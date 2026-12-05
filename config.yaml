@@ -1,0 +1,42 @@
+# FaultLens settings. Paths are relative to the project folder.
+
+raw_data_path: data/raw/ai4i2020.csv
+raw_new_machines_path: data/raw/new_machines.csv
+clean_new_machines_path: data/clean/new_machines.csv
+model_path: models/model.joblib
+failure_modes_path: models/failure_modes.joblib
+metadata_path: models/metadata.json
+
+target: Machine failure
+
+numeric_features:
+  - Air temperature [K]
+  - Process temperature [K]
+  - Rotational speed [rpm]
+  - Torque [Nm]
+  - Tool wear [min]
+
+categorical_features:
+  - Type
+
+allowed_types: [L, M, H]
+
+# Risk bands for the failure score (0-1). These are DEMONSTRATION values for this prototype,
+# not validated industrial safety thresholds. "elevated" equals the model's decision threshold
+# (0.25, chosen in the notebook), so Elevated + High = predicted failures.
+risk_thresholds:
+  elevated: 0.25
+  high: 0.50
+
+# A reading is called "unusual" when it lies outside this percentile band of healthy
+# (non-failure) training machines. This is a statistical reference, not an engineering limit.
+reference_band: [2.5, 97.5]
+
+# Values outside these limits are physically impossible, so they are treated
+# as data errors (set to missing). Unusual but possible values are kept.
+valid_ranges:
+  Air temperature [K]: [200, 400]
+  Process temperature [K]: [200, 450]
+  Rotational speed [rpm]: [1, 10000]
+  Torque [Nm]: [0, 500]
+  Tool wear [min]: [0, 1000]

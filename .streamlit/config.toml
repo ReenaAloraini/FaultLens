@@ -1,0 +1,20 @@
+# FaultLens look and feel: navy / slate / teal. Red and amber are reserved for risk.
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#F7F9FB"
+secondaryBackgroundColor = "#EDF1F5"
+textColor = "#0F172A"
+borderColor = "#D5DCE4"
+baseRadius = "6px"
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#0F1B2D"
+secondaryBackgroundColor = "#1A2A42"
+textColor = "#DCE3EC"
+primaryColor = "#4FB3A9"
+borderColor = "#24364F"
+
+[client]
+toolbarMode = "minimal"
